@@ -149,31 +149,6 @@ Such functions include-
 function generateSelect(id,isMultiple)
 function generateButton(id,className,text)**      etc.
 
-## Client-Server communication:
-
-| **Explanation** | **Response** | **Parameters** | **Request** |
-| --- | --- | --- | --- |
-| Client creates the file explorer tree from the response.Used when loading the page or when updating the file explorer upon user selection.
-  | A dictionary with 2 keys- json: which is used to generate the file explorer tree, and url: which provides the root directory url.e.g:
-{json:[,…]url:&quot; /media/pie/GIT/REM/server/experiments/&quot;}  | String with the requested path or empty []. e.g.&quot;/media/pie/GIT/REM/server/experiments/exp1&quot; | listdir |
-| Used when user clicks &#39;ok&#39; on an experiment file, initiating the parameter generation
-
-    | A dictionary with the column (cols) and the models of the specific experiment.e.g.:{
-cols:[&quot;arguments&quot;, &quot;arguments-description&quot;, &quot;avg&quot;, &quot;cache-auction-round&quot;, &quot;cache-auction-time&quot;, &quot;cache-bid&quot;,…]models:{,…}Line:{x\_axis: {type: &quot;single&quot;, filterByValue: false}, y\_axis: {type: &quot;single&quot;, filterByValue: false},…}
-}  | String with the requested path (id of the selected node) or empty []. e.g.&quot;/media/pie/GIT/REM/server/experiments/exp1&quot; | getcolumns |
-| When a field is marked as &#39;filterByValue = true&#39; we would like to filter by a specific value, and not by the column name.When a user selects a column, we query the server for the values of that column. | A dictionary with all the values of the requested column (parameters) and the axis name (key) e.g.:
-{&quot;parameters&quot;: [&quot;Host&quot;, &quot;vm-1&quot;, &quot;vm-2&quot;], &quot;key&quot;: &quot;group\_by&quot;} | A dictionary with the name of the axis and the selected column name. e.g.:{&quot;key&quot;:&quot;group\_by&quot;,&quot;parameters&quot;:&quot;name&quot;} | getvals |
-| When user finishes selecting the parameters and clicks ok to display the graph, OR, when a preset is selected. | Dictionary containing the div to insert in the html, and the corresponding js to run (as a string).e.g:{div:&quot;↵&lt;div class=&quot;bk-root&quot;&gt;↵    &lt;div class=&quot;bk-plotdiv&quot; id=&quot;40157552-5d48-4bfa-969e-1f398d7750ef&quot;&gt;&lt;/div&gt;↵&lt;/div&gt;&quot;js:&quot;(function() {↵  var fn = function() {↵    Bokeh.safely(function() {↵      var d..&quot;}  | Dictionary with the required parameters to plot e.g:{&quot;Line&quot;:{&quot;y\_axis&quot;:&quot;performance&quot;,&quot;x\_axis&quot;:&quot;timestamp&quot;,&quot;group\_by&quot;:{&quot;name&quot;:[&quot;vm-1&quot;,&quot;vm-2&quot;]}}} | plot |
-| Used when the &#39;save&#39; button is pressed.   | &quot;preset saved&quot; or server error | Dictionary containing the provided name, and the preset detailsname:&quot;line&quot;preset: Line: {x\_axis: &quot;timestamp&quot;, y\_axis: &quot;performance&quot;, group\_by: {name: [&quot;vm-1&quot;, &quot;vm-2&quot;]}}}Name | save |
-| Used when selecting an experiment, reload preset button clicked, or when changes occur to the preset list (save/delete) | A dictionary where the key is the given name of the preset, and the value is the paramteres.My\_preset:{Line: {y\_axis: &quot;performance&quot;, x\_axis: &quot;timestamp&quot;, group\_by: {name: [&quot;vm-1&quot;, &quot;vm-2&quot;]}}} | [] – no parameters | load |
-| Used when the &#39;delete&#39; button is pressed on the preset tab. | &quot;preset deleted&quot; or server error | List of strings- names of the selected presets
-[&quot;my\_preset&quot;,&quot;other\_preset] | delete |
-
-
-
-
-
-
 
 # Back End:
 
