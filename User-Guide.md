@@ -57,8 +57,7 @@ The system will look like so:
 
 
 
-##
-Section 1: The file explorer
+## Section 1: The file explorer
 
 
 On the left side of the screen you&#39;ll see the file explorer.
