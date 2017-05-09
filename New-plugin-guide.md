@@ -6,11 +6,11 @@ the class requires 2 functions
 this function should define a dict (or preferably an ordered dict) that defines what value the web application will request form the user and the source and type of this date
 here is an example, assuming the class name is steveGraph:
 
-`params = OrderedDict()
-params['x_axis'] = {'type':'single', 'filterByValue':False}
-params['y_axis'] = {'type':'single', 'filterByValue':False}
-params['group_by'] ={'type':'multiple', 'filterByValue':True}
-return {'steveGraph':params} 
+`params = OrderedDict()  
+params['x_axis'] = {'type':'single', 'filterByValue':False}  
+params['y_axis'] = {'type':'single', 'filterByValue':False}  
+params['group_by'] ={'type':'multiple', 'filterByValue':True}  
+return {'steveGraph':params}   
 `
 
 Note1: that the class name doesn’t have to be the same as the file name, but the ‘name’ in the return line has to be the name of the class! in the UI you will see the name of the file
