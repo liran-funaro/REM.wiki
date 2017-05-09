@@ -13,8 +13,9 @@ params['group_by'] ={'type':'multiple', 'filterByValue':True}
 return {'steveGraph':params} 
 `
 
-Note: that the class name doesn’t have to be the same as the file name, but the ‘name’ in the return line has to be the name of the class!
-note: while you can reload plugins on the fly you cannot change the name of the class on the fly (a server restart will be required)
+Note1: that the class name doesn’t have to be the same as the file name, but the ‘name’ in the return line has to be the name of the class! in the UI you will see the name of the file
+
+Note2: while you can reload plugins on the fly you cannot change the name of the class on the fly (a server restart will be required)
 The valid parameters to 'type' are currently: single, multiple. Where single will ask the use to pick exactly one item and multiple will lets the user pick more than one
 The valid parameters for 'filterByValue' are True and False, where True would let you select a column name and then let you select values from that column and false would only let you select a column name
 The return value should be a dict containing a single key:value pair where the key is the class name and the value is the parameters dict as shown above.
