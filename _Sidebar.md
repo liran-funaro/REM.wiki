@@ -10,6 +10,8 @@
 
 [**Developer Guide**](Developer-Guide)
 
+[**Communication Interface**](Communication-Interface)
+
 [**New Plugin Guide**](New-Plugin-Guide)
 
 ***
