@@ -14,3 +14,16 @@ The system also allows to save/load/delete presets plots for different data file
  - **Preset** – contains a name, the graph model, and the selected parameters (e.g. line, time_stamp, performance)
  - **Graph** – a visual representation of the selected model and input parameters
  - **Plugin** – a python file which can be written by the user.  Contains a definition for a graph model and input parameters
+
+# Features
+An interface for graph generation from given data file.
+
+- Interactive **file explorer** for easier experiment selection
+- **Load preset**: allows the user to load a preset per data file, selecting a preset from a list and generating a graph from it in a single click.
+- **Create preset**: allows the user to create a new graph preset from available graph models (line, step, heatmap etc..).
+- **Save preset**: allows the user to save the selected parameters as a preset for other users to use.
+- **Plugin system**:  allow the user to define their own graph model by writing their own plugin in python.
+- **Select-by-value**: allows the user to define fields as "filter by value", which upon selection will display an additional input field to select by value. Select-by-value Fields can define a single or multiple selections.
+- **Export**: Generated graph's data is also saved as a JSON (under the "exports" sub-directory) and the plot can be saved as an image (PNG) upon request.
+- **Zoom/Pan**: Generated graphs are interactive in the browser, allowing zoom and pan.
+- **Portability**: Database files (SQLite) holds the models and presets, and can be moved between machines to retain models/presets information.
