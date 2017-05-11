@@ -1,238 +1,337 @@
 # REM- Reasonable Experiments Manager: Developer Guide
 
-# General Description:
-
+# General Description
 The Graph Generation System was designed to provide an interface for graph generation based on experiment data, using a client-server web interface.
 
 The user can connect to a website, select a specific experiment,  select a graph model and parameters, and display a graph.
 
-The graphs are generated using the Bokeh library in python and are interactive- allowing zoom pan and save operations.
+The graphs are generated using the [Bokeh](http://bokeh.pydata.org/en/latest/) library in python and are interactive- allowing zoom pan and save operations.
 
 The system also allows to save/load/delete presets per experiment file, as well as an option to define your own plugin.
 
-### Definitions:
+### Definitions
+ - **Experiment file** – a file containing the experiment data
+ - **Model** – a type of graph.  E.g. – line, heat map, step etc
+ - **Input Parameters** – the input fields with the available options.  Defined per model. (e.g.  dropdown menu with all the machine names)
+ - **Selected parameters** – the parameters selected by the user from the input parameter (e.g. "time_stamp")
+ - **Preset** – contains a name, the graph model, and the selected parameters (e.g. line, time_stamp, performance)
+ - **Graph** – a visual representation of the selected model and input parameters
+ - **Plugin** – a python file which can be written by the user.  Contains a definition for a graph model and input parameters
 
-**Experiment file** – a file containing the experiment data
-
-**Model** – a type of graph.  E.g. – line, heat map, step etc
-
-**Input Parameters** – the input fields with the available options.  Defined per model. (e.g.  dropdown menu with all the machine names)
-
-**Selected parameters** – the parameters selected by the user from the input parameter (e.g. &#39;time\_stamp&#39;)
-
-**Preset** – contains a name, the graph model, and the selected parameters (e.g. myline: line, time\_stamp , performance, name:vm-1)
-
-**Graph** – a visual representation of the selected model and input parameters
-
-**Plugin** – a python file which can be written by the user.  Contains a definition for a graph model and input parameters
-
-# Front End:
-
-## File Explorer:
-
-All file explorer functions are located in **file-explorer.js**
-
-The explorer is created using the jstree library.
+# Front End (javascript)
+## File Explorer (```file-explorer.js```)
+The explorer is created using the [jsTree](https://www.jstree.com/) library.
 It works by first contacting the server for the initial creation- this provides the root directory and the files and folders that are in it.
-Then upon user selection, if the user double-clicked on a folder an update request is sent to the server and the tree&#39;s data is updated with the new directory&#39;s information.
-In order to support &#39;1 up&#39; functionality, the directory&#39;s path is saved as a global variable.
+Then upon user selection, if the user double-clicked on a folder an update request is sent to the server and the tree's data is updated with the new directory's information.
+In order to support "1 up" functionality, the directory's path is saved as a global variable.
 
-#### Functions:
+#### Functions
 
-//draws the initial tree with the data received from the server - called once
-**function drawTree(data)**
+```javascript
+function drawTree(data)
+```
+Draws the initial tree with the data received from the server - called once
 
-//updates the tree with new data
-**function updateTree(data)**
+```javascript
+function updateTree(data)
+```
+Updates the tree with new data
 
-//makes a request to the server to get the tree information with the given url
-//if the request was successful, the success function is then called
-**function callListdir(url,successFunction)**
+```javascript
+function callListdir(url,successFunction)
+```
+Makes a request to the server to get the tree information with the given URL.
+If the request was successful, the success function is then called.
 
-//checks that the selected id is indeed a file-type
-**function isValid(node)**
+```javascript
+function isValid(node)
+```
+Checks that the selected id is indeed a file-type.
 
-//sends the selected experiment path to the server to get the experiment parameters
-//upon success, moves to handleParameters() which generates the corresponding UI
-**function sendExperimentToServer()**
-
-Global variables:
-var currDir;                //holds the current directory
-
+```javascript
+function sendExperimentToServer()
+```
+Sends the selected experiment path to the server to get the experiment parameters.
+Upon success, moves to ```handleParameters()``` which generates the corresponding UI.
 
 
-## Parameter Selection:
+#### Global variables
 
-All the parameter generation and graph display functions are located in **parameter-handling.js**
+```javascript
+var currDir
+```
+Holds the current directory (as a list).
 
+## Parameter Selection (```parameter-handling.js```)
 The experiment parameters that were received from the server are used to generate the input UI elements dynamically.
 
 The response from the server appears in the following format:
 
-1. cols:[&quot;arguments&quot;, &quot;arguments-description&quot;, &quot;avg&quot;, &quot;cache-auction-round&quot;, &quot;cache-auction-time&quot;, &quot;cache-bid&quot;,…]
-2. models:{,…}
-  1. Boxplot:{x\_axis: {type: &quot;single&quot;, filterByValue: false}, y\_axis: {type: &quot;single&quot;, filterByValue: false},…}
-  2. Heat:{x\_axis: {type: &quot;single&quot;, filterByValue: false}, y\_axis: {type: &quot;single&quot;, filterByValue: false},…}
-  3. Line:{x\_axis: {type: &quot;single&quot;, filterByValue: false}, y\_axis: {type: &quot;single&quot;, filterByValue: false},…}
-    1. group\_by:{type: &quot;multiple&quot;, filterByValue: true}
-    2. x\_axis:{type: &quot;single&quot;, filterByValue: false}
-    3. y\_axis:{type: &quot;single&quot;, filterByValue: false}
-  4. Step:{x\_axis: {type: &quot;single&quot;, filterByValue: false}, y\_axis: {type: &quot;single&quot;, filterByValue: false},…}
+**Cols**: Contains all the column names from the experiment file.
 
-**Cols** : Contains all the column names from the experiment file.
+```javascript
+cols: ["arguments", "arguments-description", "avg",
+       "cache-auction-round", "cache-auction-time",
+       "cache-bid",…]
+```
 
-**models:** a dictionary of the available models-
-the key is the model name, and the value is the model input parameters.
-This is a nested dictionary, to explain we can use &#39;Line&#39; as an example:
+**models:** a dictionary of the available models. 
+The key is the model name, and the value is the model input parameters.
+This is a nested dictionary.
 
-Line is the key, and the name of the model.
-It&#39;s value is a dictionary,  each key is a field. For example-
- x\_axis –which has &#39;filterByValue&#39; = false
-This indicates that the field will not allow an option to select a specific value (for example,  time\_stamp,  you will not be able to select a specific timestamp like 1,2,3 etc).
+```javascript
+models:{,…}
+```
 
- group\_by has &#39;filterByValue&#39; = true
+To further explain we can use **Line** as an example.
+
+**Line** is the key and the name of the model.
+Its value is a dictionary,  each key is a field.
+For example: ```x_axis``` – which has ```"filterByValue" = false```.
+This indicates that the field will not allow an option to select a specific value (for example,  time_stamp,  you will not be able to select a specific timestamp like 1,2,3 etc).
+
+```javascript
+Line:{
+  x_axis: {
+    type: "single",
+    filterByValue: false
+  },
+  y_axis: {
+    type: "single",
+    filterByValue: false
+  },
+ …
+}
+```
+
+**```group_by```** has ```"filterByValue" = true```,
 so upon selection, a second field will be created and displayed, containing the values of the selected column.
 
-When filterByValue = true, the type of field to be created will appear under &#39;type&#39;.
-&#39;single&#39; will display a single selection dropdown menu.
-&#39;multiple&#39; will display a list where multiple values can be chosen.
+When ```"filterByValue" = true```, the type of field to be created will appear under ```"type"```.
+```type="single"``` will display a single selection drop-down menu.
+```type="multiple"``` will display a list where multiple values can be chosen.
 
-#### Functions:
+Finally, a model descriptor will look something like this:
 
-//fills the model list and moves to the parameters tab - called when server returns selected experiment info
-**function handleParameters(data)**
+```javascript
+group_by: {
+  type: "multiple",
+  filterByValue: true
+}
 
-//collects all the graph parameters selected by the user,
-//generates a json and sends to the server
-**function fetchParametersAndGetGraph()**
+x_axis: {
+  type: "single",
+  filterByValue: false
+}
 
-//gathers all the parameters from the parameters form and returns a json – used in &#39;fetchParametersAndGetGraph&#39;
-**function fetchParameters()**
+y_axis: {
+  type: "single",
+  filterByValue: false
+}
+```
 
-//sends the given parameters to the server json – used in &#39;fetchParametersAndGetGraph&#39;
-**function sendParametersToServer(data)**
+Here are other models for example.
 
-//display the graph received from the server
-**function displayGraph(data)**
+```javascript
+Boxplot: {
+  x_axis: {
+    type: "single",
+    filterByValue: false
+    },
+  y_axis: {
+    type: "single",
+    filterByValue: false
+  },
+  …
+}
 
-//fills the model list with available models and images
-**function fillModelListImages(data)**
+Heat: {
+ x_axis: {
+   type: "single",
+   filterByValue: false
+ },
+ y_axis: {
+   type: "single",
+   filterByValue: false
+ },
+ …
+}
 
-//requests the preset list from the server - used to fill the &#39;load&#39; section
-**function getPresetList()**
+Step: {
+  x_axis: {
+    type: "single",
+    filterByValue: false
+  },
+  y_axis: {
+    type: "single",
+    filterByValue: false
+  },
+  …
+}
+```
 
-//fills the preset list with the response from the server
-**function fillPresetList(data)**
+#### Functions
 
-//generates the required graph parameters
-//-creates the required input fields based on the selected model function **generateGraphParameters(data, model)**
+```javascript
+function handleParameters(data)
+```
+Fills the model list and moves to the parameters tab - called when the server returns selected experiment info.
 
-The file also contains some helper functions:
+```javascript
+function fetchParametersAndGetGraph()
+```
+Collects all the graph parameters selected by the user, generates a json and sends to the server.
 
-//returns true if form is filled, and false otherwise
-**function isParametersFormValid()**
+```javascript
+function fetchParameters()
+```
+Gathers all the parameters from the parameters form and returns a json – used in ```fetchParametersAndGetGraph()```.
 
-//finds a given value in a datalist with the given id
-**function findInDatalist(id,value)**
+```javascript
+function sendParametersToServer(data)
+```
+Sends the given parameters to the server json – used in ```fetchParametersAndGetGraph()```.
 
-//resets the display - hides loaders and error messages
-**function resetDisplay()**
+```javascript
+function displayGraph(data)
+```
+Display the graph received from the server.
 
-//fixes the height of the graph display tab
-**function fixHeight()**
+```javascript
+function fillModelListImages(data)
+```
+Fills the model list with available models and images.
 
-helper-generation-functions.js  contains some additional helper functions solely for generating html fields in javascript.
+```javascript
+function getPresetList()
+```
+Requests the preset list from the server - used to fill the "load" section.
 
-Such functions include-
+```javascript
+function fillPresetList(data)
+```
+Fills the preset list with the response from the server.
 
-**function generateDatalist(id)
-function generateSelect(id,isMultiple)
-function generateButton(id,className,text)**      etc.
+```javascript
+generateGraphParameters(data, model)
+```
+Generates the required graph parameters-creates the required input fields based on the selected model function 
 
+#### Helper Functions
 
-# Back End:
+```javascript
+function isParametersFormValid()
+```
+Returns true if form is filled, and false otherwise
 
-The backend is made out 3 major files:
+```javascript
+function findInDatalist(id,value)
+```
+Finds a given value in a data list with the given id
 
-### Server.py
+```javascript
+function resetDisplay()
+```
+Resets the display - hides loaders and error messages.
 
- The server itself, it contains all the server handlers
-
- **@app.route(&#39;/&#39;,methods=[&#39;GET&#39;])**
-
-**def main\_page()**
-
- serves the main page
-
-**@app.route(&#39;/listdir&#39;,methods=[&#39;POST&#39;])**
-
-**def list\_dir()**
-
- handles the file browser requests
-
-**@app.route(&#39;/getcolumns&#39;,methods=[&#39;POST&#39;])**
-
-**def list\_cols()**
-
- returns the columns in the currently selected project, and the current modules
-
-**@app.route(&#39;/getvals&#39;,methods=[&#39;POST&#39;])**
-
-**def get\_values()**
-
- returns the values of a data column
-
-**@app.route(&#39;/load&#39;,methods=[&#39;POST&#39;])**
-
-**def load\_preset()**
-
- returns to saved models that are applicable to  the selected experiment
-
-**@app.route(&#39;/save&#39;,methods=[&#39;POST&#39;])**
-
-**def save\_preset()**
-
- handles saving of new models
-
-**@app.route(&#39;/delete&#39;,methods=[&#39;POST&#39;])**
-
-**def delete\_preset()**
-
- handles deleting of models
-
-**@app.route(&#39;/plot&#39;,methods=[&#39;POST&#39;])**
-
-**def plot()**
-
-handles plotting by dynamically calling the appropriate plugin. It returns embeddable div and js objects
-
-**def module\_reloader()**
-
- used by each thread to reload its plugin if the reload plugins UI button was pressed
-
-**@app.route(&#39;/reloadplugin&#39;,methods=[&#39;GET&#39;, &#39;POST&#39;])**
-
-**def reload\_plugin()**
-
- handles the UI reload plugins button
-
-### Directory\_listing.py
-
- It contains the logic behind the file browser, the function &#39;get\_subtree&#39; which returns one layer of files/folders at a time for consumption by the `jstree` front-end module
-
-### Data\_source.py
-
- It contains the experiment to sql parser class &#39;Datasource&#39; which automatically analyzes experiment files if required
+```javascript
+function fixHeight()
+```
+Fixes the height of the graph display tab.
 
 
+#### ```helper-generation-functions.js```
+Contains some additional helper functions solely for generating HTML fields in javascript.
+Such functions include the following (and a few more):
+```javascript
+function generateDatalist(id) {...}
+function generateSelect(id,isMultiple) {...}
+function generateButton(id,className,text) {...}
+```
+
+***
+
+# Back End (python)
+The backend is using [Flask](http://flask.pocoo.org/), a microframework for Python, as a simple server.
+It is composed of three major files:
+
+### ```Server.py```
+The server itself, it contains all the server handlers
+
+```python
+@app.route("/",methods=["GET"])
+def main_page():
+```
+
+Serves the main page
+
+```python
+@app.route("/listdir",methods=["POST"])
+def list_dir():
+```
+Handles the file browser requests
+
+```python
+@app.route("getcolumns",methods=["POST"])
+def list_cols():
+```
+Returns the columns in the currently selected project, and the current modules
+
+```python
+@app.route("getvals",methods=["POST"])
+def get_values():
+```
+Returns the values of a data column
+
+```python
+@app.route("load",methods=["POST"])
+def load_preset():
+```
+Returns to saved models that are applicable to the selected experiment
+
+```python
+@app.route("save",methods=["POST"])
+def save_preset():
+```
+Handles saving of new models
+
+```python
+@app.route("delete",methods=["POST"])
+def delete_preset():
+```
+Handles deleting of models
+
+```python
+@app.route("plot",methods=["POST"])
+def plot():
+```
+Handles plotting by dynamically calling the appropriate plugin. It returns embeddable div and js objects
+
+```python
+def module_reloader():
+```
+Used by each thread to reload its plugin if the reload plugins UI button was pressed
+
+```python
+@app.route("/reloadplugin",methods=["GET", "POST"])
+def reload_plugin():
+```
+Handles the UI reload plugins button
+
+### ```Directory_listing.py```
+This module contains the logic behind the file browser, the function ```get_subtree()``` which returns one layer of files/folders at a time for consumption by the "jsTree" front-end module
+
+### ```Data_source.py```
+This module contains the experiment to SQL parser class ```Datasource``` which automatically analyzes experiment files if required.
 
 ## Configuration file:
+The file ```server_config.py``` is the configuration file for this server
 
-The file server/config.py is the configuration file for this server
+Currently, the used keys are:
 
-Currently the used keys are port: the port to start on (default 5000)
-experiment\_root\_dir: the root folder you want displayed in the file browser (default server)
-debug: True/False will enable/disable a lot of extra prints to the console
-SECRET\_KEY: required for sessions (and thus the server) to work, set this to be a random long string
+ - port: the port to start on (default 5000)
+ - experiment_root_dir: the root folder to display in the file browser (default server)
+ - debug: True/False will enable/disable a lot of extra prints to the console
+ - SECRET_KEY: required for sessions (and thus the server) to work, set this to be a random long string
 
-The rest of the used keys are documented here: [http://flask.pocoo.org/docs/0.12/config/](http://flask.pocoo.org/docs/0.12/config/)
+The rest of the used keys are documented in [Flask](http://flask.pocoo.org/docs/0.12/config/) documentation.
