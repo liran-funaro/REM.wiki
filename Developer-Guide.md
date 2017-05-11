@@ -1,4 +1,4 @@
-# REM- Reasonable Experiments Manager: Developer Guide
+# REM - Reasonable Experiments Manager: Developer Guide
 
 # General Description
 The Graph Generation System was designed to provide an interface for graph generation based on experiment data, using a client-server web interface.
@@ -334,4 +334,4 @@ Currently, the used keys are:
  - debug: True/False will enable/disable a lot of extra prints to the console
  - SECRET_KEY: required for sessions (and thus the server) to work, set this to be a random long string
 
-The rest of the used keys are documented in [Flask](http://flask.pocoo.org/docs/0.12/config/) documentation.
+The rest of the used keys are documented in [Flask documentation](http://flask.pocoo.org/docs/0.12/config/).
