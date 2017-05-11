@@ -1,9 +1,9 @@
 [**Wiki**](../)
 
-[**General Description**](General-Description.md)
+[**General Description**](General-Description)
 
-[**User Guide**](User-Guide.md)
+[**User Guide**](User-Guide)
 
-[**Developer Guide**](Developer-Guide.md)
+[**Developer Guide**](Developer-Guide)
 
-[**New Plugin Guide**](New-Plugin-Guide.md)
+[**New Plugin Guide**](New-Plugin-Guide)
