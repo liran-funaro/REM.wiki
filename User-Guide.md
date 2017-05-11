@@ -1,5 +1,5 @@
-### How to run:
-To run the server, goto the directory containing ```server.py``` and run: ```python server.py```.
+### Deploy the Server
+To deploy the server, go to the directory containing ```server.py``` and run: ```python server.py```.
 
 In the config file, you can define the starting directory (for the file browser) and the port to use.
 
