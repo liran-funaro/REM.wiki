@@ -1,4 +1,4 @@
-[**Wiki**](./)
+[**Quick Start**](./)
 
 [**General Description**](General-Description)
 
