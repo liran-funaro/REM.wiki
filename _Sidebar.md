@@ -2,6 +2,10 @@
 
 [**General Description**](General-Description)
 
+***
+
+[**Guides' Definitions**](Guides'-Definitions)
+
 [**User Guide**](User-Guide)
 
 [**Developer Guide**](Developer-Guide)
