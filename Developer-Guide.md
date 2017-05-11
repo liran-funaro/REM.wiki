@@ -1,4 +1,5 @@
-# REM - Reasonable Experiments Manager: Developer Guide
+# REM - Reasonable Experiments Manager
+# Developer Guide
 
 # General Description
 The Graph Generation System was designed to provide an interface for graph generation based on experiment data, using a client-server web interface.
