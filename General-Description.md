@@ -6,15 +6,6 @@ The graphs are generated using the [Bokeh](http://bokeh.pydata.org/en/latest/) l
 
 The system also allows to save/load/delete presets plots for different data files, as well as an option to define your own plugin.
 
-### Definitions
- - **Experiment file** – a file containing the experiment data
- - **Model** – a type of graph.  E.g. – line, heat map, step etc
- - **Input Parameters** – the input fields with the available options.  Defined per model. (e.g.  dropdown menu with all the machine names)
- - **Selected parameters** – the parameters selected by the user from the input parameter (e.g. "time_stamp")
- - **Preset** – contains a name, the graph model, and the selected parameters (e.g. line, time_stamp, performance)
- - **Graph** – a visual representation of the selected model and input parameters
- - **Plugin** – a python file which can be written by the user.  Contains a definition for a graph model and input parameters
-
 # Features
 An interface for graph generation from given data file.
 
@@ -27,3 +18,12 @@ An interface for graph generation from given data file.
 - **Export**: Generated graph's data is also saved as a JSON (under the "exports" sub-directory) and the plot can be saved as an image (PNG) upon request.
 - **Zoom/Pan**: Generated graphs are interactive in the browser, allowing zoom and pan.
 - **Portability**: Database files (SQLite) holds the models and presets, and can be moved between machines to retain models/presets information.
+
+# Some Definitions
+ - **Experiment file** – a file containing the experiment data
+ - **Model** – a type of graph.  E.g. – line, heat map, step etc
+ - **Input Parameters** – the input fields with the available options.  Defined per model. (e.g.  dropdown menu with all the machine names)
+ - **Selected parameters** – the parameters selected by the user from the input parameter (e.g. "time_stamp")
+ - **Preset** – contains a name, the graph model, and the selected parameters (e.g. line, time_stamp, performance)
+ - **Graph** – a visual representation of the selected model and input parameters
+ - **Plugin** – a python file which can be written by the user.  Contains a definition for a graph model and input parameters
