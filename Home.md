@@ -22,5 +22,5 @@ pip install -r REQUIREMENTS
 In the base folder of the code, run the following:
 ```
 cd server
-python server.py
+python server/server.py
 ```
