@@ -3,7 +3,7 @@ To deploy the server, go to the directory containing ```server.py``` and run: ``
 
 In the config file, you can define the starting directory (for the file browser) and the port to use.
 
-Proceed to the site accordingly (e.g. "localhost: 5000&",  or "192.0.0.5:6000", etc) using a modern browser (not IE).
+Proceed to the site accordingly (e.g. "localhost: 5000",  or "192.0.0.5:6000", etc) using a modern browser (not IE).
 
 Once the server is up, go to the website (as defined in the config file)
 The system will look like so:
