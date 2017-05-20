@@ -15,11 +15,11 @@ List (array) representing a path. Empty array (`[]`) returns the default directo
 ```
 
 #### Response
-A dictionary: `json`: used to generate the file explorer tree, `url`: directory's URL, `url_list`: splitted URL as a list.
+A dictionary: `json`: used to generate the file explorer tree, `url`: directory's URL, `url_list`: split URL as a list.
 
 ```javascript
 {
-    json: [,…],
+    json: [,...],
     url: "/home/user/datafolder",
     url_list: ["/home/user", "datafolder"],
 }
@@ -27,7 +27,9 @@ A dictionary: `json`: used to generate the file explorer tree, `url`: directory'
 
 ***
 
-# `/getcolumns`
+# Data Fetching and Plotting
+
+## `/getcolumns`
 Used when user clicks 'ok' on an experiment file, initiating the parameter generation
 
 #### Parameters
@@ -42,12 +44,12 @@ A dictionary with the column (cols) and the models of the specific experiment.
 
 ```javascript
 {
-    cols: ["timestamp", "arguments", "arguments-description", "avg",…],
+    cols: ["timestamp", "arguments", "arguments-description", "avg",...],
     models: {
       Line: {
        x_axis: { type: "single", filterByValue: false },
        y_axis: { type: "single", filterByValue: false},
-       …
+       ...
       },
       ...,
     }
@@ -56,7 +58,7 @@ A dictionary with the column (cols) and the models of the specific experiment.
 
 ***
 
-# `/getvals`
+## `/getvals`
 When a field is marked as 'filterByValue = true' we would like to filter by a specific value, and not by the column name.
 When a user selects a column, we query the server for the values of that column.
 
@@ -79,18 +81,21 @@ A dictionary with all the values of the requested column (parameters) and the ax
 
 ***
 
-# Plot
-When user finishes selecting the parameters and clicks ok to display the graph, OR, when a preset is selected.
+## `/plot`
+When a user finishes selecting the parameters and clicks ok to display the graph, OR when a preset is selected.
 
 #### Parameters
 Dictionary with the required parameters to plot
 
 ```javascript
-"Line":{
-    "y_axis": "performance",
-    "x_axis": "timestamp",
-    "group_by": {
-        "name": ["vm-1","vm-2"]
+{
+   "data_file": "/home/user/datafolder/datafile.data",
+   "graph_type": "Line",
+   "parameters": {
+      "y_axis": "performance",
+      "x_axis": "timestamp",
+      "group_by": {
+         "name": ["name-1","name-2"]
     }
 }
 ```
@@ -114,6 +119,8 @@ Dictionary containing the div to insert in the html, and the corresponding js to
 ```
 
 ***
+
+# Preset Handling
 
 # save
 Used when the 'save' button is pressed. 
