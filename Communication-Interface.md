@@ -120,6 +120,41 @@ Dictionary containing the div to insert in the html, and the corresponding js to
 
 ***
 
+# Plugins
+
+## `/listplugin`
+Lists all the plugins parameters
+
+#### Parameters
+No parameters.
+
+#### Response
+A dictionary with the column (cols) and the models of the specific experiment.
+
+```javascript
+{
+   Line: {
+       x_axis: { type: "single", filterByValue: false },
+       y_axis: { type: "single", filterByValue: false},
+       ...
+   },
+   ...,
+}
+```
+
+***
+
+## `/reloadplugin`
+Reload all the plugins.
+
+#### Parameters
+No parameters.
+
+#### Response
+See `/loadplugins`.
+
+***
+
 # Preset Handling
 
 # save
