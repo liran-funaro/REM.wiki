@@ -40,20 +40,10 @@ String with the requested path.
 ```
 
 #### Response
-A dictionary with the column (cols) and the models of the specific experiment.
+A list of column (cols) of the data file.
 
 ```javascript
-{
-    cols: ["timestamp", "arguments", "arguments-description", "avg",...],
-    models: {
-      Line: {
-       x_axis: { type: "single", filterByValue: false },
-       y_axis: { type: "single", filterByValue: false},
-       ...
-      },
-      ...,
-    }
-}
+["timestamp", "arguments", "arguments-description", "avg",...]
 ```
 
 ***
