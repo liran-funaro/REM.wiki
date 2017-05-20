@@ -1,36 +1,40 @@
 <!--- Editor: Liran Funaro <funaro@cs.technion.ac.il> -->
 
-# Listdir
+# Directory Listing
+
+## `/listdir`
 Client creates the file explorer tree from the response.
 Used when loading the page or when updating the file explorer upon user selection.
 
 #### Parameters
-String with the requested path or empty `[]`.
+List (array) representing a path. Empty array (`[]`) returns the default directory.
 
 ```javascript
-"/media/pie/GIT/REM/server/experiments/exp1"
+["/home/user/datafolder"]
+["/home/user", "datafolder"]
 ```
 
 #### Response
-A dictionary with 2 keys- json: which is used to generate the file explorer tree, and url: which provides the root directory url.
+A dictionary: `json`: used to generate the file explorer tree, `url`: directory's URL, `url_list`: splitted URL as a list.
 
 ```javascript
 {
     json: [,…],
-    url: " /media/pie/GIT/REM/server/experiments/"
+    url: "/home/user/datafolder",
+    url_list: ["/home/user", "datafolder"],
 }
 ```
 
 ***
 
-# getcolumns
+# `/getcolumns`
 Used when user clicks 'ok' on an experiment file, initiating the parameter generation
 
 #### Parameters
-String with the requested path (id of the selected node) or empty ```[]```.
+String with the requested path.
 
 ```javascript
-"/media/pie/GIT/REM/server/experiments/exp1"
+"/home/user/datafolder/datafile.data"
 ```
 
 #### Response
@@ -38,21 +42,21 @@ A dictionary with the column (cols) and the models of the specific experiment.
 
 ```javascript
 {
-    cols: ["arguments", "arguments-description", "avg",
-           "cache-auction-round", "cache-auction-time",
-           "cache-bid",…],
-    models: {,…},
-    Line: {
+    cols: ["timestamp", "arguments", "arguments-description", "avg",…],
+    models: {
+      Line: {
        x_axis: { type: "single", filterByValue: false },
        y_axis: { type: "single", filterByValue: false},
        …
+      },
+      ...,
     }
 }
 ```
 
 ***
 
-# Getvals
+# `/getvals`
 When a field is marked as 'filterByValue = true' we would like to filter by a specific value, and not by the column name.
 When a user selects a column, we query the server for the values of that column.
 
@@ -61,7 +65,7 @@ A dictionary with the name of the axis and the selected column name.
 
 ```javascript
 {
-    "key": "group_by",
+    "data_file": "/home/user/datafolder/datafile.data",
     "parameters": "name"
 }
 ```
@@ -70,10 +74,7 @@ A dictionary with the name of the axis and the selected column name.
 A dictionary with all the values of the requested column (parameters) and the axis name (key)
 
 ```javascript
-{
-    "parameters": ["Host", "vm-1", "vm-2"],
-    "key": "group_by"
-}
+["name-1", "name-2"]
 ```
 
 ***
