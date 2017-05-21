@@ -235,7 +235,7 @@ function generateButton(id,className,text) {...}
 The backend is using [Flask](http://flask.pocoo.org/), a microframework for Python, as a simple server.
 It is composed of three major files:
 
-### ```Server.py```
+### ```server.py```
 The server itself, it contains all the server handlers
 
 ```python
@@ -298,20 +298,11 @@ def reload_plugin():
 ```
 Handles the UI reload plugins button
 
-### ```Directory_listing.py```
+### ```directory_listing.py```
 This module contains the logic behind the file browser, the function ```get_subtree()``` which returns one layer of files/folders at a time for consumption by the "jsTree" front-end module
 
-### ```Data_source.py```
+### ```data_source.py```
 This module contains the experiment to SQL parser class ```Datasource``` which automatically analyzes experiment files if required.
 
-## Configuration file:
-The file ```server_config.py``` is the configuration file for this server
-
-Currently, the used keys are:
-
- - port: the port to start on (default 5000)
- - experiment_root_dir: the root folder to display in the file browser (default server)
- - debug: True/False will enable/disable a lot of extra prints to the console
- - SECRET_KEY: required for sessions (and thus the server) to work, set this to be a random long string
-
-The rest of the used keys are documented in [Flask documentation](http://flask.pocoo.org/docs/0.12/config/).
+## ```config.py```:
+See [**Configuration**](Configuration).
