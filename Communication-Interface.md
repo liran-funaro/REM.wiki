@@ -113,22 +113,29 @@ Dictionary containing the div to insert in the html, and the corresponding js to
 # Plugins
 
 ## `/listplugin`
-Lists all the plugins parameters
+Lists all the plugins parameters.
 
 #### Parameters
-No parameters.
+`"reload"` string if a reload is necessary. Otherwise, could be empty.
 
 #### Response
-A dictionary with the column (cols) and the models of the specific experiment.
+A dictionary of plugins parameters and images.
+The parameters contain the plugins parameters and the images links to an image.
 
 ```javascript
 {
-   Line: {
+  "parameters": {
+     Line: {
        x_axis: { type: "single", filterByValue: false },
        y_axis: { type: "single", filterByValue: false},
        ...
-   },
-   ...,
+     },
+     ...,
+  },
+  "images": {
+    Line: "img/Line.png",
+    ...
+  }
 }
 ```
 
