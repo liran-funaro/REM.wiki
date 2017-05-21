@@ -29,7 +29,7 @@ A dictionary: `json`: used to generate the file explorer tree, `url`: directory'
 
 # Data Fetching and Plotting
 
-## `/getcolumns`
+## `/data/getcolumns`
 Used when user clicks 'ok' on an experiment file, initiating the parameter generation
 
 #### Parameters
@@ -48,7 +48,7 @@ A list of column (cols) of the data file.
 
 ***
 
-## `/getvals`
+## `/data/getvals`
 When a field is marked as 'filterByValue = true' we would like to filter by a specific value, and not by the column name.
 When a user selects a column, we query the server for the values of that column.
 
@@ -71,7 +71,7 @@ A dictionary with all the values of the requested column (parameters) and the ax
 
 ***
 
-## `/plot`
+## `/data/plot`
 When a user finishes selecting the parameters and clicks ok to display the graph, OR when a preset is selected.
 
 #### Parameters
@@ -112,49 +112,51 @@ Dictionary containing the div to insert in the html, and the corresponding js to
 
 # Plugins
 
-## `/listplugin`
+## `/plugin/list`
 Lists all the plugins parameters.
 
 #### Parameters
 `"reload"` string if a reload is necessary. Otherwise, could be empty.
 
 #### Response
-A dictionary of plugins parameters and images.
+A dictionary of plugins and its images.
 The parameters contain the plugins parameters and the images links to an image.
 
 ```javascript
 {
-  "parameters": {
-     Line: {
-       x_axis: { type: "single", filterByValue: false },
-       y_axis: { type: "single", filterByValue: false},
-       ...
-     },
-     ...,
-  },
-  "images": {
-    Line: "img/Line.png",
-    ...
-  }
+   Line: "img/Line.png",
+   ...
 }
 ```
 
 ***
 
-## `/reloadplugin`
-Reload all the plugins.
+## `/plugin/parameters`
+The parameters of a plugin.
 
 #### Parameters
-No parameters.
+The plugin name.
+
+```javascript
+"Line"
+```
 
 #### Response
-See `/loadplugins`.
+A dictionary of the plugin's parameters.
+
+```javascript
+{
+  x_axis: { type: "single", filterByValue: false },
+  y_axis: { type: "single", filterByValue: false},
+  ...
+}
+```
 
 ***
 
 # Preset Handling
 
-# save
+## `/preset/save`
 Used when the 'save' button is pressed. 
 
 #### Parameters
@@ -162,9 +164,10 @@ Dictionary containing the provided name, and the preset details
 
 ```javascript
 {
-    name:"line",
-    preset: "",
-    Line: {
+    name: "My_preset",
+    preset: {
+      graph_type: "Line",
+      parameters: {
         x_axis: "timestamp",
         y_axis: "performance",
         group_by: {
@@ -179,22 +182,27 @@ Dictionary containing the provided name, and the preset details
 
 ***
 
-# load
+## `/preset/load`
 Used when selecting an experiment, reload preset button clicked, or when changes occur to the preset list (save/delete)
 
 #### Parameters
-no parameters ```[]```
+The data file path.
+
+```javascript
+"/home/user/datafolder/datafile.data"
+```
 
 #### Response
 A dictionary where the key is the given name of the preset, and the value is the paramteres.
 
 ```javascript
-My_preset:{
-    Line: {
-        y_axis: "performance",
+My_preset: {
+      graph_type: "Line",
+      parameters: {
         x_axis: "timestamp",
+        y_axis: "performance",
         group_by: {
-            name: ["vm-1", "vm-2"]
+            name: ["vm-1", "vm-2"]}
         }
     }
 }
@@ -202,7 +210,7 @@ My_preset:{
 
 ***
 
-# delete
+# `/preset/delete`
 Used when the 'delete' button is pressed on the preset tab.
 
 #### Parameters
