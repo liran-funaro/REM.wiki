@@ -302,7 +302,7 @@ Handles the UI reload plugins button
 This module contains the logic behind the file browser, the function ```get_subtree()``` which returns one layer of files/folders at a time for consumption by the "jsTree" front-end module
 
 ### ```data_source.py```
-This module contains the experiment to SQL parser class ```Datasource``` which automatically analyzes experiment files if required.
+This module contains the experiment to SQL parser class ```DataSource``` which automatically analyzes experiment files if required.
 
-## ```config.py```:
+### ```config.py```:
 See [**Configuration**](Configuration).
