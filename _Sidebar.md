@@ -1,5 +1,7 @@
 [**Quick Start**](./)
 
+[**Configuration**](Configuration)
+
 [**General Description**](General-Description)
 
 ***
